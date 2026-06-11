@@ -1,0 +1,157 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Authentication App</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #f4f4f4;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 400px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .input-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .login-btn {
+        background: #007bff;
+        color: white;
+      }
+
+      .reset-btn {
+        background: #dc3545;
+        color: white;
+      }
+
+      .message {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .success {
+        color: green;
+      }
+
+      .error {
+        color: red;
+      }
+
+      @media (max-width: 500px) {
+        .container {
+          margin: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Login Authentication</h2>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="username" placeholder="Enter Username" />
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Enter Password" />
+        </div>
+
+        <div class="buttons">
+          <button type="submit" class="login-btn">Login</button>
+          <button type="reset" class="reset-btn">Reset</button>
+        </div>
+      </form>
+
+      <div id="message" class="message"></div>
+    </div>
+
+    <script>
+      const validUsername = "admin";
+      const validPassword = "12345";
+
+      const form = document.getElementById("loginForm");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (username === "" || password === "") {
+          message.textContent = "Please fill in all fields.";
+          message.className = "message error";
+          return;
+        }
+
+        if (username === validUsername && password === validPassword) {
+          message.textContent = "Login Successful!";
+          message.className = "message success";
+        } else {
+          message.textContent = "Invalid Username or Password.";
+          message.className = "message error";
+        }
+      });
+
+      form.addEventListener("reset", function () {
+        message.textContent = "";
+      });
+    </script>
+  </body>
+</html>
